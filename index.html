@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d12">
+    <meta
+        name="description"
+        content="READLY - Calcule palavras, caracteres e tempo estimado de leitura."
+    >
+    <title>READLY 1.0 | Calculadora de Leitura</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <a href="./" class="logo" aria-label="READLY - Página inicial">
+                <span class="logo-icon" aria-hidden="true">R</span>
+                <span>READLY</span>
+                <span class="version">1.0</span>
+            </a>
+
+            <button
+                class="theme-toggle"
+                id="theme-toggle"
+                type="button"
+                aria-label="Ativar tema claro"
+                aria-pressed="false"
+            >
+                <span id="theme-icon" aria-hidden="true">☀</span>
+            </button>
+        </header>
+
+        <main class="main">
+            <section class="intro">
+                <span class="eyebrow">CALCULADORA DE LEITURA</span>
+                <h1>Seu texto,<br><span>seu tempo de leitura.</span></h1>
+                <p>Descubra quantas palavras seu texto possui e quanto tempo você levará para lê-lo.</p>
+            </section>
+
+            <section class="reader" aria-labelledby="reader-title">
+                <div class="section-heading">
+                    <div>
+                        <h2 id="reader-title">Analisador de texto</h2>
+                        <p>Insira ou cole seu texto abaixo.</p>
+                    </div>
+                </div>
+
+                <label class="visually-hidden" for="text-input">
+                    Texto para análise
+                </label>
+
+                <textarea
+                    id="text-input"
+                    placeholder="Comece a digitar ou cole seu texto aqui..."
+                    spellcheck="true"
+                    rows="9"
+                ></textarea>
+
+                <div class="text-actions">
+                    <span id="input-feedback" aria-live="polite">
+                        Aguardando texto...
+                    </span>
+
+                    <button
+                        class="clear-button"
+                        id="clear-button"
+                        type="button"
+                        disabled
+                    >
+                        Limpar texto
+                    </button>
+                </div>
+
+                <div class="metrics" aria-live="polite" aria-atomic="true">
+                    <article class="metric-card">
+                        <span class="metric-icon" aria-hidden="true">Aa</span>
+                        <span class="metric-label">Palavras</span>
+                        <strong id="word-count">0</strong>
+                    </article>
+
+                    <article class="metric-card">
+                        <span class="metric-icon" aria-hidden="true">#</span>
+                        <span class="metric-label">Caracteres</span>
+                        <strong id="character-count">0</strong>
+                    </article>
+
+                    <article class="metric-card">
+                        <span class="metric-icon" aria-hidden="true">∑</span>
+                        <span class="metric-label">Sem espaços</span>
+                        <strong id="character-no-spaces">0</strong>
+                    </article>
+                </div>
+            </section>
+
+            <section class="reading-time" aria-labelledby="time-title">
+                <div class="time-heading">
+                    <span class="eyebrow">ESTIMATIVA</span>
+                    <h2 id="time-title">Tempo de leitura</h2>
+                </div>
+
+                <div class="time-result">
+                    <span class="clock-icon" aria-hidden="true">◷</span>
+                    <strong id="reading-time">0 min</strong>
+                </div>
+
+                <div class="speed-control">
+                    <label for="reading-speed">Velocidade de leitura</label>
+
+                    <select id="reading-speed">
+                        <option value="150">Lenta — 150 palavras/min</option>
+                        <option value="200" selected>Média — 200 palavras/min</option>
+                        <option value="250">Rápida — 250 palavras/min</option>
+                    </select>
+                </div>
+
+                <p class="time-description" id="time-description" aria-live="polite">
+                    Insira um texto para calcular o tempo estimado.
+                </p>
+            </section>
+
+            <section class="info">
+                <div class="info-icon" aria-hidden="true">ⓘ</div>
+                <div>
+                    <h2>Como funciona?</h2>
+                    <p>O READLY calcula o tempo aproximado com base na quantidade de palavras e na velocidade de leitura escolhida. O resultado é uma estimativa, pois cada pessoa possui seu próprio ritmo.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>READLY 1.0</span>
+            <span>Leia no seu próprio ritmo.</span>
+        </footer>
+    </div>
+</body>
+</html>
