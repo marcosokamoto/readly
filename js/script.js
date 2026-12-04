@@ -16,6 +16,7 @@ const timeDescription = document.getElementById("time-description");
 
 const themeToggle = document.getElementById("theme-toggle");
 const themeIcon = document.getElementById("theme-icon");
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
 function countWords(text) {
     const cleanedText = text.trim();
@@ -91,20 +92,34 @@ function clearText() {
     textInput.focus();
 }
 
+function updateThemeInterface(isLight) {
+    themeIcon.textContent = isLight ? "☾" : "☀";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        isLight ? "Ativar tema escuro" : "Ativar tema claro"
+    );
+
+    themeToggle.setAttribute("aria-pressed", String(isLight));
+
+    if (themeColorMeta) {
+        themeColorMeta.setAttribute(
+            "content",
+            isLight ? "#f5f7f8" : "#0b1014"
+        );
+    }
+}
+
 function toggleTheme() {
     const isLight = document.documentElement.dataset.theme !== "light";
 
     if (isLight) {
         document.documentElement.dataset.theme = "light";
-        themeIcon.textContent = "☾";
-        themeToggle.setAttribute("aria-label", "Ativar tema escuro");
-        themeToggle.setAttribute("aria-pressed", "true");
     } else {
         delete document.documentElement.dataset.theme;
-        themeIcon.textContent = "☀";
-        themeToggle.setAttribute("aria-label", "Ativar tema claro");
-        themeToggle.setAttribute("aria-pressed", "false");
     }
+
+    updateThemeInterface(isLight);
 }
 
 textInput.addEventListener("input", updateAnalysis);
@@ -114,3 +129,7 @@ themeToggle.addEventListener("click", toggleTheme);
 
 // Estado inicial.
 updateAnalysis();
+
+updateThemeInterface(
+    document.documentElement.dataset.theme === "light"
+);
